@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para VIVI 💖</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Pacifico" rel="stylesheet">
+<style>
+body{
+  background: linear-gradient(180deg, #ffb6c1, #ff69b4);
+  font-family: 'Pacifico', cursive;
+  overflow-x: hidden;
+  color: #fff;
+  margin:0;
+}
+.bgoverlay{
+  background: rgba(103,58,183,0.4);
+  position: absolute;
+  inset: 0;
+}
+.container{
+  position: relative;
+  margin: 10vh auto 0;
+  width: 90%;
+  max-width: 320px;
+  text-align:center;
+  z-index:10;
+}
+.ico{
+  display: block;
+  width: 100%;
+  padding-top: 100%; /* Mantiene proporción cuadrada */
+  position: relative;
+}
+.open .ico{
+  animation: open 4s forwards;
+  transform: scale(10);
+}
+.ico .title{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 4;
+  font-size: 6vw; /* Tamaño adaptable a pantalla */
+  min-font-size: 18px;
+  cursor: pointer;
+  text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+}
+.open .ico .title{
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+.ico:before,
+.ico:after,
+.ico2:before,
+.ico2:after{
+  position: absolute;
+  top:0;
+  left:0;
+  display: block;
+  font-size: 15vw; /* Tamaño adaptable */
+  color: #ff4081;
+  content: "\f004";
+  font-family: "Font Awesome 6 Free";
+  font-weight:900;
+}
+.ico2:before,
+.ico2:after{ color: #e91e63; }
+.ico:after{ animation: explode 4s infinite; }
+.ico2:before{ animation: explodeSmall 3s infinite; }
+.ico2:after{ animation: explodeSmall 2s infinite; }
+
+.endtext{
+  opacity:0;
+  position: absolute;
+  top:-100px;
+  width:100%;
+  transition: all .5s ease;
+}
+.open .endtext{
+  top:0;
+  opacity: 1;
+  animation: show 2s forwards;
+}
+.endtext .close{
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  padding:10px;
+  font-size:4vw;
+}
+.endtext h1,
+.endtext h2,
+.endtext h3{
+  text-shadow: 2px 4px 3px rgba(0,0,0,0.3);
+  text-align: center;
+  font-weight: normal;
+  margin: 10px 0;
+}
+.endtext h1{ font-size: 8vw; }
+.endtext h2{ font-size: 5vw; }
+.endtext h3{ font-size: 4vw; }
+
+@keyframes explode {
+  from {transform: scale(1); opacity: 1;}
+  to {transform: scale(1.6); opacity: 0;}
+}
+@keyframes explodeSmall {
+  from {transform: scale(1); opacity: 1;}
+  to {transform: scale(1.2); opacity: 0;}
+}
+@keyframes open {
+  from {transform: scale(1);}
+  to {transform: scale(10);}
+}
+@keyframes show {
+  from {opacity: 0; top: -100px;}
+  to {opacity: 1; top:0;}
+}
+
+/* 🌸 Corazones cayendo */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff1493;
+  font-size: 4vw;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+/* Ajustes móviles */
+@media (max-width: 400px) {
+  .ico .title { font-size: 8vw; }
+  .endtext h1 { font-size: 12vw; }
+  .endtext h2 { font-size: 8vw; }
+  .endtext h3 { font-size: 6vw; }
+  .endtext .close { font-size: 6vw; }
+}
+</style>
+</head>
+<body>
+<div class="bgoverlay">
+  <div class="container">
+    <span class="ico">
+      <span class="ico2"></span>
+      <span class="title">Haz click 💖</span>
+    </span>
+    <div class="endtext">
+      <span class="close" title="Reiniciar"><i class="fa fa-times"></i></span>  
+      <h1>Te amo VIVI 💕</h1>
+      <h2>Mi princesa hermosa 🌹</h2>
+      <h3>Siempre tuyo 💘</h3>
+    </div>
+  </div>
+</div>
+
+<script>
+const container = document.querySelector(".container");
+const title = document.querySelector(".ico .title");
+const closeBtn = document.querySelector(".endtext .close");
+
+title.addEventListener("click", () => {
+  container.classList.add("open");
+});
+
+closeBtn.addEventListener("click", () => {
+  container.classList.remove("open");
+});
+
+// 💕 Función para crear corazones cayendo
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖"; // Puedes cambiar por 💕 💓 💞
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 3 + 3 + "vw";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+setInterval(crearCorazon, 400);
+</script>
+</body>
+</html>
